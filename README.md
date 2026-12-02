@@ -1,23 +1,20 @@
 # Personal Portfolio Website
 
-A personal portfolio showcasing my technical skills, academic background, projects, internships, certifications and achievements in Artificial Intelligence and Data Science.
+A React and TypeScript portfolio presenting my AI and Data Science background, projects and professional experience.
 
-## Live Portfolio
+**Live website:** [mohanraj-dev.vercel.app](https://mohanraj-dev.vercel.app/)
 
-[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-success?style=for-the-badge&logo=vercel)](https://mohanraj-dev.vercel.app/)
+## Implementation
 
-**Website:** https://mohanraj-dev.vercel.app/
+- Vite and React 18 with TypeScript, Tailwind CSS and reusable Radix/shadcn UI components.
+- Portfolio page composed of navigation, hero, about, projects, contact and footer sections.
+- GSAP animations and a preloader.
+- EmailJS contact form; delivery depends on valid EmailJS configuration.
+- Floating chat widget with keyword-based replies. It is a rule-based demonstration, not an LLM service.
 
-## Technology Stack
+## Local development
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- EmailJS
-- Vercel
-
-## Local Development
+Use Node.js 22, as specified in package.json and .nvmrc.
 
 ```bash
 git clone https://github.com/Mohxnrxy/portfolio-website.git
@@ -26,21 +23,26 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Build and checks
 
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
 
-## Deployment
+## Source layout
 
-The portfolio is hosted on Vercel with automatic deployments from the GitHub main branch.
+| Path | Responsibility |
+| --- | --- |
+| src/pages/Index.tsx | Portfolio page entry |
+| src/components/Portfolio.tsx | Page composition |
+| src/components/Projects.tsx | Project presentation |
+| src/components/Contact.tsx | Contact form |
+| src/components/Chatbot.tsx | Rule-based chat widget |
+| public/ | Static assets |
+| vercel.json | Deployment and SPA rewrites |
 
-## Developer
+Vercel uses npm install, npm run build and the dist output directory. SPA rewrites support client-side navigation. For a fork, configure your own EmailJS service/template and replace placeholder contact information in the chat widget. Do not embed private credentials in client-side code.
 
-**Mohan Raj**
-
-B.Tech – Artificial Intelligence and Data Science
-
-- [Portfolio](https://mohanraj-dev.vercel.app/)
-- [GitHub](https://github.com/Mohxnrxy)
+**Author:** [Mohan Raj](https://github.com/Mohxnrxy)
